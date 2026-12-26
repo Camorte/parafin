@@ -10,6 +10,7 @@ import type {
   Article,
   ArticleSummary,
   Category,
+  FeaturedArticle,
   MenuItem,
   Story,
   StorySummary,
@@ -61,10 +62,10 @@ export const getArticlesInCategory = (slug: string) =>
 /** The newest article takes the banner until an editor has chosen one. */
 export async function getFrontPage(count = 8) {
   const [chosen, newest] = await Promise.all([
-    fetchContent<ArticleSummary | null>(queries.featuredArticleQuery),
+    fetchContent<FeaturedArticle | null>(queries.featuredArticleQuery),
     getArticles(count + 1),
   ]);
-  const featured = chosen ?? newest.at(0);
+  const featured: FeaturedArticle | undefined = chosen ?? newest.at(0);
   const rest = newest.filter(({ slug }) => slug !== featured?.slug).slice(0, count);
   return { featured, rest };
 }

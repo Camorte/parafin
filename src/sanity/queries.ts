@@ -50,7 +50,10 @@ export const articleQuery = defineQuery(`
   }`);
 
 export const featuredArticleQuery = defineQuery(
-  `*[${readyArticle} && _id == *[_id == "frontPage"][0].featured._ref][0] {${articleSummary}}`,
+  `*[${readyArticle} && _id == *[_id == "frontPage"][0].featured._ref][0] {
+    ${articleSummary},
+    "bannerTitle": *[_id == "frontPage"][0].bannerTitle
+  }`,
 );
 
 export const storiesQuery = defineQuery(

@@ -32,7 +32,7 @@ export default async function FrontPage() {
                   href={`/artikler/${featured.slug}`}
                   className="decoration-4 underline-offset-8 group-hover:underline after:absolute after:inset-0"
                 >
-                  {featured.title}
+                  {featured.bannerTitle || featured.title}
                 </Link>
               </h2>
               <p className="mt-4 max-w-xl text-lg leading-snug sm:text-xl">{featured.summary}</p>

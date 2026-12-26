@@ -26,6 +26,11 @@ export type ArticleSummary = {
   image: SanityPicture;
 };
 
+export type FeaturedArticle = ArticleSummary & {
+  /** Replaces the title in the banner on the front page. */
+  bannerTitle?: string;
+};
+
 export type Credit = {
   contributor: Contributor;
   role: 'tekst' | 'foto' | 'illustrasjon' | 'redaktør';

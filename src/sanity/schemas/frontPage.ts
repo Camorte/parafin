@@ -13,6 +13,13 @@ export const frontPage = defineType({
       to: [{ type: 'article' }],
       validation: (rule) => rule.required(),
     }),
+    defineField({
+      name: 'bannerTitle',
+      title: 'Egen tittel i banneret',
+      description:
+        'Valgfritt. Erstatter artikkelens tittel, men bare i banneret. Husk å endre eller tømme feltet når du bytter artikkel.',
+      type: 'string',
+    }),
   ],
   preview: { prepare: () => ({ title: 'Forside' }) },
 });
