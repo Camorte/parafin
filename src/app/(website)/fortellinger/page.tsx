@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 
 import { StoryPile } from '@/components/StoryPile';
-import { getStories } from '@/lib/content';
+import { getStories, getStoriesAreOn } from '@/lib/content';
 
 const description = 'Noveller, romaner, dikt og føljetonger du kan lese her.';
 
@@ -12,7 +13,8 @@ export const metadata: Metadata = {
 };
 
 export default async function StoriesPage() {
-  const stories = await getStories();
+  const [stories, storiesAreOn] = await Promise.all([getStories(), getStoriesAreOn()]);
+  if (!storiesAreOn) notFound();
 
   return (
     <div className="min-h-full bg-night text-white">

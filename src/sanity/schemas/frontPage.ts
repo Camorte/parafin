@@ -20,6 +20,14 @@ export const frontPage = defineType({
         'Valgfritt. Erstatter artikkelens tittel, men bare i banneret. Husk å endre eller tømme feltet når du bytter artikkel.',
       type: 'string',
     }),
+    defineField({
+      name: 'showStories',
+      title: 'Vis Fortellinger',
+      description:
+        'Slå av for å skjule Fortellinger på hele nettstedet: forsiden, menyen, søket og alle sidene med fortellinger. Ingenting blir slettet.',
+      type: 'boolean',
+      initialValue: true,
+    }),
   ],
   preview: { prepare: () => ({ title: 'Forside' }) },
 });

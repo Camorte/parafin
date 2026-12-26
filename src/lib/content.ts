@@ -73,6 +73,8 @@ export async function getFrontPage(count = 8) {
 export const getStories = (limit = everything) =>
   fetchContent<StorySummary[]>(queries.storiesQuery, { limit });
 
+export const getStoriesAreOn = () => fetchContent<boolean>(queries.storiesAreOnQuery);
+
 export const getStory = cache((slug: string) =>
   fetchContent<Story | null>(queries.storyQuery, { slug }),
 );
