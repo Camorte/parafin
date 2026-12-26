@@ -45,7 +45,7 @@ export function Header({ menu }: { menu: MenuItem[] }) {
                     <Link
                       href={link.href}
                       aria-current={isCurrent ? 'page' : undefined}
-                      className="flex min-h-11 items-center px-3 text-lg font-medium hover:bg-brass aria-[current]:bg-brass max-lg:-mx-3 lg:text-base"
+                      className="-mx-3 flex min-h-11 items-center px-3 text-lg font-medium hover:bg-brass aria-[current]:bg-brass lg:mx-0 lg:text-base"
                     >
                       {link.label}
                     </Link>
@@ -54,7 +54,9 @@ export function Header({ menu }: { menu: MenuItem[] }) {
               })}
             </ul>
           </nav>
-          <SearchForm id="sok-meny" label="Søk fra menyen" />
+          <div className="lg:w-64">
+            <SearchForm id="sok-meny" label="Søk fra menyen" />
+          </div>
         </div>
       </div>
     </header>

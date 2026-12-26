@@ -109,7 +109,7 @@ export const images = {
     alt: 'Maleri i sterke penselstrøk av en person som leser i en lenestol, sett fra siden.',
     caption: 'Niels Larsen Stevns: «Læsende, hel figur, profil», 1941.',
     credit: smk,
-    focus: '60% 30%',
+    focus: '60% 0%',
   },
   goldschmidt: {
     src: '/images/goldschmidt.jpg',

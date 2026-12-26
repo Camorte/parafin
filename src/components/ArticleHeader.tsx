@@ -11,63 +11,108 @@ const roleLabels = {
   redaktør: 'Redaktør',
 };
 
-export function ArticleHeader({ article }: { article: Article }) {
-  const { category, credits, image, publishedAt, updatedAt } = article;
-
+function Picture({ image }: Pick<Article, 'image'>) {
   return (
-    <header className="shell pt-4 pb-12 sm:pt-8 sm:pb-16">
-      <figure>
-        <div className="relative aspect-[4/3] bg-line sm:aspect-[21/9]">
-          <Image
-            src={image.src}
-            alt={image.alt}
-            fill
-            loading="eager"
-            fetchPriority="high"
-            sizes="(min-width: 82rem) 76rem, 100vw"
-            className="object-cover"
-            style={{ objectPosition: image.focus }}
-          />
-        </div>
-        <figcaption className="mt-2 text-sm text-mute">
-          {image.caption} {image.credit}.
-        </figcaption>
-      </figure>
-      <p className="mt-8 font-medium sm:mt-10">
-        <Link
-          href={`/kategori/${category.slug}`}
-          className="inline-flex min-h-8 items-center bg-brass px-3 hover:bg-ink hover:text-white"
-        >
-          {category.title}
-        </Link>
-        <span className="ml-3">{article.kind}</span>
-      </p>
-      <div className="mt-4 grid items-end gap-x-12 gap-y-5 lg:grid-cols-[1.7fr_1fr]">
-        <h1 className="text-[clamp(2.75rem,7.5vw,6rem)] headline">{article.title}</h1>
-        <p className="max-w-2xl text-xl leading-snug sm:text-2xl lg:pb-2">{article.summary}</p>
+    <figure>
+      <div className="relative aspect-[4/3] bg-line sm:aspect-[21/9]">
+        <Image
+          src={image.src}
+          alt={image.alt}
+          fill
+          loading="eager"
+          fetchPriority="high"
+          sizes="(min-width: 82rem) 76rem, 100vw"
+          className="object-cover"
+          style={{ objectPosition: image.focus }}
+        />
       </div>
-      <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4 border-t-2 border-ink pt-4">
-        {credits.map((credit) => (
-          <div key={credit.role + credit.contributor.id}>
-            <dt className="text-sm text-mute">{roleLabels[credit.role]}</dt>
-            <dd className="font-semibold">{credit.contributor.name}</dd>
-          </div>
-        ))}
+      <figcaption className="mt-2 text-sm text-mute">
+        {image.caption} {image.credit}.
+      </figcaption>
+    </figure>
+  );
+}
+
+function Category({ article }: { article: Article }) {
+  return (
+    <p className="font-medium">
+      <Link
+        href={`/kategori/${article.category.slug}`}
+        className="inline-flex min-h-8 items-center bg-brass px-3 hover:bg-ink hover:text-white"
+      >
+        {article.category.title}
+      </Link>
+      <span className="ml-3">{article.kind}</span>
+    </p>
+  );
+}
+
+type MetaProps = { article: Article; isSidebar?: boolean };
+
+function Meta({ article: { credits, publishedAt, updatedAt }, isSidebar }: MetaProps) {
+  return (
+    <dl className={`flex flex-wrap gap-x-8 gap-y-4 ${isSidebar ? 'lg:flex-col' : ''}`}>
+      {credits.map((credit) => (
+        <div key={credit.role + credit.contributor.id}>
+          <dt className="text-sm text-mute">{roleLabels[credit.role]}</dt>
+          <dd className="font-semibold">{credit.contributor.name}</dd>
+        </div>
+      ))}
+      <div>
+        <dt className="text-sm text-mute">Publisert</dt>
+        <dd className="font-semibold">
+          <time dateTime={publishedAt}>{formatDate(publishedAt)}</time>
+        </dd>
+      </div>
+      {updatedAt && (
         <div>
-          <dt className="text-sm text-mute">Publisert</dt>
+          <dt className="text-sm text-mute">Sist oppdatert</dt>
           <dd className="font-semibold">
-            <time dateTime={publishedAt}>{formatDate(publishedAt)}</time>
+            <time dateTime={updatedAt}>{formatDate(updatedAt)}</time>
           </dd>
         </div>
-        {updatedAt && (
-          <div>
-            <dt className="text-sm text-mute">Sist oppdatert</dt>
-            <dd className="font-semibold">
-              <time dateTime={updatedAt}>{formatDate(updatedAt)}</time>
-            </dd>
-          </div>
-        )}
-      </dl>
+      )}
+    </dl>
+  );
+}
+
+function StandardIntro({ article }: { article: Article }) {
+  return (
+    <div className="mt-8 grid gap-x-12 gap-y-8 sm:mt-10 lg:grid-cols-[1fr_14rem]">
+      <div>
+        <Category article={article} />
+        <h1 className="mt-4 max-w-4xl text-[clamp(2.25rem,6vw,4rem)] headline">{article.title}</h1>
+        <p className="mt-4 reading-column text-xl leading-snug sm:text-2xl">{article.summary}</p>
+      </div>
+      <Meta article={article} isSidebar />
+    </div>
+  );
+}
+
+function FeatureIntro({ article }: { article: Article }) {
+  return (
+    <div className="mt-8 sm:mt-10">
+      <Category article={article} />
+      <div className="mt-4 grid items-end gap-x-12 gap-y-5 lg:grid-cols-[1.7fr_1fr]">
+        <h1 className="text-[clamp(2.75rem,7.5vw,6rem)] headline">{article.title}</h1>
+        <p className="text-xl leading-snug sm:text-2xl lg:pb-2">{article.summary}</p>
+      </div>
+      <div className="mt-8 border-t-2 border-ink pt-4">
+        <Meta article={article} />
+      </div>
+    </div>
+  );
+}
+
+const intros = { standard: StandardIntro, feature: FeatureIntro };
+
+export function ArticleHeader({ article }: { article: Article }) {
+  const Intro = intros[article.layout ?? 'standard'];
+
+  return (
+    <header className="shell pt-4 pb-10 sm:pt-8 sm:pb-12">
+      <Picture image={article.image} />
+      <Intro article={article} />
     </header>
   );
 }

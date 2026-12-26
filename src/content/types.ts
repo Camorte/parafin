@@ -28,12 +28,14 @@ export type ContentImage = {
 export type Block =
   | { type: 'paragraph'; text: string }
   | { type: 'heading'; text: string }
-  | { type: 'quote'; text: string; source?: string }
-  | { type: 'image'; image: ContentImage };
+  | { type: 'quote'; text: string; source?: string; style?: 'plain' | 'highlighted' }
+  | { type: 'image'; image: ContentImage; size?: 'column' | 'wide' };
 
 export type Article = {
   slug: string;
   language: 'nb';
+  /** How the top of the page is laid out. Defaults to 'standard'. */
+  layout?: 'standard' | 'feature';
   kind: 'Essay' | 'Reportasje' | 'Intervju' | 'Anmeldelse' | 'Kommentar';
   title: string;
   summary: string;

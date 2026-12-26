@@ -39,10 +39,12 @@ export const articles: Article[] = [
       p(
         'Til slutt sto valget mellom å legge ned og å gå ut. De gikk ut. Den første kvelden spilte de tre marsjer for en hund og en mann med handlepose.',
       ),
-      q(
-        'Folk åpnet vinduene. Vi trodde de ville be oss slutte, men de ble stående.',
-        'Klarinettist i korpset',
-      ),
+      {
+        type: 'quote',
+        text: 'Folk åpnet vinduene. Vi trodde de ville be oss slutte, men de ble stående.',
+        source: 'Klarinettist i korpset',
+        style: 'highlighted',
+      },
       h('Gata svarer'),
       p(
         'Nå kommer det folk hver tirsdag. Noen har med termos, andre har med barn som skulle vært i seng. En nabo har begynt å sette ut lykter langs fortauet, så musikerne kan se notene.',
@@ -50,6 +52,7 @@ export const articles: Article[] = [
       {
         type: 'image',
         image: images.sekkepipe,
+        size: 'wide',
       },
       p(
         'Det spilles feil, og det gjør ingenting. Kulda trekker stemmingen nedover, og hanskene gjør fingrene trege. Men lyden bærer mellom husveggene på en måte ingen øvingssal kunne gitt dem.',
@@ -162,6 +165,7 @@ export const articles: Article[] = [
         'Barn vet nøyaktig når en voksen leser. Det er da spørsmålene kommer. Ikke fordi de haster, men fordi det er uutholdelig at noen du er glad i, kan være så langt borte i samme rom.',
       ),
       q('Hver leser har en dør som bare kan åpnes innenfra.'),
+      { type: 'image', image: images.goldschmidt },
       p('Den beste gaven du kan gi noen til jul, er altså ikke boka. Det er timen etterpå.'),
     ],
   },
@@ -192,6 +196,7 @@ export const articles: Article[] = [
   {
     slug: 'hun-som-gar-fra-oss',
     language: 'nb',
+    layout: 'feature',
     kind: 'Essay',
     title: 'Hun som går fra oss',
     summary: 'Ryggen er det ærligste portrettet. En tur langs vannet med en ukjent kvinne.',
@@ -308,6 +313,7 @@ export const articles: Article[] = [
   {
     slug: 'blatt-som-ingenting-annet',
     language: 'nb',
+    layout: 'feature',
     kind: 'Anmeldelse',
     title: 'Blått som ingenting annet',
     summary: 'En liten utstilling i én farge viser hvor mye som får plass i et kvarter.',

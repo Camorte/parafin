@@ -23,13 +23,13 @@ export default async function FrontPage() {
 
       <article className="group relative">
         <BannerImage image={featured.image} />
-        <div className="shell">
-          <div className="relative -mt-24 max-w-3xl bg-brass p-6 max-sm:-mx-4 sm:-mt-40 sm:p-10">
+        <div className="shell grid">
+          <div className="z-10 -mx-4 -mt-24 max-w-3xl bg-brass p-6 sm:mx-0 sm:-mt-40 sm:w-full sm:p-10">
             <p className="font-medium">Eksklusivt · {featured.category.title}</p>
             <h2 className="mt-2 text-[clamp(2.5rem,6vw,4.5rem)] headline">
               <Link
                 href={`/artikler/${featured.slug}`}
-                className="decoration-4 underline-offset-8 group-hover:underline"
+                className="decoration-4 underline-offset-8 group-hover:underline after:absolute after:inset-0"
               >
                 {featured.title}
               </Link>

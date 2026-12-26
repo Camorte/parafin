@@ -15,7 +15,7 @@ export function SearchForm({ id, label, query }: Props) {
         key={query}
         defaultValue={query}
         placeholder="Søk"
-        className="min-h-11 w-full min-w-0 border-2 border-r-0 border-ink px-3 text-base placeholder:text-mute lg:w-44"
+        className="min-h-11 w-full min-w-0 border-2 border-r-0 border-ink px-3 text-base placeholder:text-mute"
       />
       <button
         type="submit"

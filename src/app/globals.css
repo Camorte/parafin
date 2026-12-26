@@ -52,6 +52,11 @@
   padding-inline: clamp(1rem, 4vw, 3rem);
 }
 
+@utility reading-column {
+  width: 100%;
+  max-width: 40rem;
+}
+
 @utility headline {
   font-weight: 800;
   letter-spacing: -0.025em;

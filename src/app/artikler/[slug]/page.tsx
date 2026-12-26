@@ -63,9 +63,7 @@ export default async function ArticlePage({ params }: Props) {
 
       <article>
         <ArticleHeader article={article} />
-        <div className="shell">
-          <ArticleBody blocks={article.body} />
-        </div>
+        <ArticleBody blocks={article.body} />
       </article>
 
       {recommended.length > 0 && (

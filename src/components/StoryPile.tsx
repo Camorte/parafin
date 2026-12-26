@@ -35,7 +35,7 @@ export function StoryPile({ stories, headingLevel: Heading = 'h2' }: Props) {
               </Heading>
               <p className="sm:shrink-0 sm:text-right">
                 {story.author.name}
-                <br className="max-sm:hidden" />
+                <br className="hidden sm:inline" />
                 <span className="sm:hidden"> · </span>
                 {story.form}, {story.pages} sider
               </p>
