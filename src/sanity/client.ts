@@ -16,7 +16,21 @@ export const client = createClient({
 
 const token = process.env.SANITY_VIEWER_TOKEN;
 
-export const draftClient = token ? client.withConfig({ token, perspective: 'drafts' }) : undefined;
+/** Values the code compares, which must stay free of the hidden click-to-edit markers. */
+const choices = new Set(['form', 'layout', 'role', 'size', 'spine', 'style']);
+
+export const draftClient = token
+  ? client.withConfig({
+      token,
+      perspective: 'drafts',
+      stega: {
+        enabled: true,
+        studioUrl: '/studio',
+        filter: (props) =>
+          !choices.has(String(props.sourcePath.at(-1))) && props.filterDefault(props),
+      },
+    })
+  : undefined;
 
 /** The webhook refreshes this at once. The time limit is a fallback. */
 const cached = { next: { tags: [contentTag], revalidate: 300 } };

@@ -3,9 +3,9 @@ import '../globals.css';
 import type { Metadata } from 'next';
 import { Literata, Schibsted_Grotesk } from 'next/font/google';
 import { draftMode } from 'next/headers';
-import { VisualEditing } from 'next-sanity/visual-editing';
 
 import { DraftBanner } from '@/components/DraftBanner';
+import { DraftPreview } from '@/components/DraftPreview';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { getMenu } from '@/lib/content';
@@ -45,7 +45,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {children}
         </main>
         <Footer menu={menu} />
-        {isDraft && <VisualEditing />}
+        {isDraft && <DraftPreview />}
       </body>
     </html>
   );
