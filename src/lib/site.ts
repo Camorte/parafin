@@ -2,7 +2,7 @@ export const site = {
   name: 'Parafin',
   description: 'Et digitalt kulturmagasin om kunst, scene, musikk, film og litteratur.',
   /** Set in next.config.ts. */
-  url: process.env.SITE_URL ?? 'http://localhost:3000',
+  url: process.env.SITE_URL ?? 'http://localhost:3333',
   /** Stays off while the site only has sample content. */
   isIndexable: false,
 };

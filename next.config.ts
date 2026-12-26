@@ -6,7 +6,7 @@ const { SITE_URL, CONTEXT, URL: productionUrl, DEPLOY_PRIME_URL } = process.env;
 const netlifyUrl = CONTEXT === 'production' ? productionUrl : DEPLOY_PRIME_URL;
 
 const nextConfig: NextConfig = {
-  env: { SITE_URL: SITE_URL || netlifyUrl || 'http://localhost:3000' },
+  env: { SITE_URL: SITE_URL || netlifyUrl || 'http://localhost:3333' },
   images: { formats: ['image/avif', 'image/webp'] },
 };
 
