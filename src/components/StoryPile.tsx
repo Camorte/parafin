@@ -19,11 +19,11 @@ type Props = { stories: StorySummary[]; headingLevel?: 'h2' | 'h3' };
 
 export function StoryPile({ stories, headingLevel: Heading = 'h2' }: Props) {
   return (
-    <ul className="max-sm:-mr-(--gutter)">
+    <ul className="max-sm:-mx-(--gutter) max-sm:overflow-x-clip max-sm:pl-(--gutter)">
       {stories.map((story, index) => (
         <li key={story.slug} className={offsets[index % offsets.length]}>
           <article
-            className={`${spineColors[story.spine]} relative flex items-center gap-4 rounded-l-md px-6 py-4 transition-transform duration-300 motion-reduce:transition-none sm:gap-8 sm:rounded-r-xs sm:px-8 sm:hover:translate-x-3 motion-reduce:sm:hover:translate-x-0`}
+            className={`${spineColors[story.spine]} relative flex items-center gap-4 rounded-l-md px-6 py-4 transition-transform duration-300 motion-reduce:translate-x-0! motion-reduce:transition-none max-sm:-mr-3 max-sm:hover:-translate-x-3 max-sm:active:-translate-x-3 sm:gap-8 sm:rounded-r-xs sm:px-8 sm:hover:translate-x-3`}
             style={{ minHeight: spineHeight(story.pages) }}
           >
             <span aria-hidden className="w-1.5 self-stretch border-x-2 border-current opacity-50" />
