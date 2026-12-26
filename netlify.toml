@@ -1,0 +1,4 @@
+# Netlify adds its Next.js adapter on its own and advises against pinning it.
+[build]
+  command = "npm run build"
+  publish = ".next"
