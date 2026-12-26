@@ -4,6 +4,7 @@ import { PortableText, type PortableTextComponents } from 'next-sanity';
 
 import { textMarks } from '@/components/ArticleBody';
 import { BannerImage } from '@/components/BannerImage';
+import { Portrait } from '@/components/Portrait';
 import { getAboutPage } from '@/lib/content';
 import { pictureCaption } from '@/lib/picture-caption';
 import { sharedOpenGraph } from '@/lib/site';
@@ -66,12 +67,15 @@ export default async function About() {
             {(editorialGroup ?? []).map(({ contributor, title: role, bio }) => (
               <li
                 key={contributor.id}
-                className="grid gap-x-10 gap-y-1 border-t-2 border-ink py-6 md:grid-cols-[1fr_1.4fr]"
+                className="grid items-center gap-x-10 gap-y-4 border-t-2 border-ink py-6 md:grid-cols-[1fr_1.4fr]"
               >
-                <h3 className="text-2xl headline sm:text-3xl">{contributor.name}</h3>
+                <div className="flex items-center gap-5">
+                  <Portrait image={contributor.image} />
+                  <h3 className="text-2xl headline sm:text-3xl">{contributor.name}</h3>
+                </div>
                 <div>
-                  <p className="text-lg font-semibold">{role}</p>
-                  <p className="mt-1 text-lg leading-snug">{bio}</p>
+                  {role && <p className="text-lg font-semibold">{role}</p>}
+                  {bio && <p className="mt-1 text-lg leading-snug">{bio}</p>}
                 </div>
               </li>
             ))}

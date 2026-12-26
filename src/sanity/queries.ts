@@ -80,7 +80,11 @@ export const menuQuery = defineQuery(
 export const aboutPageQuery = defineQuery(`
   *[_id == "aboutPage" && defined(image.asset)][0] {
     summary, text, image{${picture}},
-    "editorialGroup": editorialGroup[defined(contributor->name)]{title, bio, contributor->{${contributor}}}
+    "editorialGroup": editorialGroup[defined(contributor->name)]{
+      "title": coalesce(title, contributor->role),
+      "bio": coalesce(bio, contributor->description),
+      contributor->{${contributor}, "image": select(defined(image.asset) => image{${picture}})}
+    }
   }`);
 
 export const slugsQuery = defineQuery(`*[_type == $type && defined(slug.current)].slug.current`);

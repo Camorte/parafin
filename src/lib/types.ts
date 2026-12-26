@@ -4,6 +4,8 @@ export type Category = { slug: string; title: string; description: string };
 
 export type Contributor = { id: string; name: string };
 
+export type Profile = Contributor & { image?: SanityPicture };
+
 /** An image as the queries return it, before the editor's crop is applied. */
 export type SanityPicture = {
   alt: string;
@@ -85,5 +87,5 @@ export type AboutPage = {
   summary: string;
   image: SanityPicture;
   text: PortableTextBlock[];
-  editorialGroup: { contributor: Contributor; title: string; bio?: string }[];
+  editorialGroup: { contributor: Profile; title?: string; bio?: string }[];
 };
