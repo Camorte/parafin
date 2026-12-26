@@ -14,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl('/') },
     ...categories.map(({ slug }) => ({ url: absoluteUrl(`/kategori/${slug}`) })),
     { url: absoluteUrl('/fortellinger') },
+    { url: absoluteUrl('/om-oss') },
     ...articles.map((article) => ({
       url: absoluteUrl(`/artikler/${article.slug}`),
       lastModified: article.updatedAt ?? article.publishedAt,

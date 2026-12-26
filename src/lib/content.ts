@@ -2,13 +2,23 @@
  * The only module pages read content from. Replace the function bodies with
  * Sanity queries later. The return types are the contract.
  */
+import { aboutPage } from '@/content/about';
 import { articles, featuredArticleSlug } from '@/content/articles';
 import { categories } from '@/content/categories';
+import { menu } from '@/content/menu';
 import { stories } from '@/content/stories';
-import type { Article, Category, Story } from '@/content/types';
+import type { AboutPage, Article, Category, MenuItem, Story } from '@/content/types';
 
 import { newestFirst, recommendArticles } from './recommend';
 import { searchContent, type SearchResults } from './search';
+
+export async function getMenu(): Promise<MenuItem[]> {
+  return menu;
+}
+
+export async function getAboutPage(): Promise<AboutPage> {
+  return aboutPage;
+}
 
 export async function getCategories(): Promise<Category[]> {
   return Object.values(categories);

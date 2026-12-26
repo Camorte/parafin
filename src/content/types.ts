@@ -62,3 +62,12 @@ export type Story = {
   spine: 'red' | 'green' | 'brass' | 'rose' | 'sky' | 'paper';
   chapters: { title?: string; paragraphs: string[] }[];
 };
+
+export type MenuItem = { label: string; href: string };
+
+export type AboutPage = {
+  summary: string;
+  image: ContentImage;
+  paragraphs: string[];
+  editorialGroup: { contributor: Contributor; title: string; bio: string }[];
+};

@@ -1,6 +1,6 @@
-# Kultur-magasin
+# Parafin
 
-Prototype of a digital cultural magazine. Decisions and open questions are in
+Prototype of Parafin, a digital cultural magazine. Decisions and open questions are in
 [docs/foundation.md](docs/foundation.md).
 
 ```bash

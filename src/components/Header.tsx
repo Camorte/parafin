@@ -4,23 +4,15 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 
-import type { Category } from '@/content/types';
+import type { MenuItem } from '@/content/types';
 import { site } from '@/lib/site';
 
 import { SearchForm } from './SearchForm';
 
-export function Header({ categories }: { categories: Category[] }) {
+export function Header({ menu }: { menu: MenuItem[] }) {
   const pathname = usePathname();
   const [openOnPath, setOpenOnPath] = useState<string | null>(null);
   const isOpen = openOnPath === pathname;
-
-  const links = [
-    ...categories.map((category) => ({
-      href: `/kategori/${category.slug}`,
-      label: category.title,
-    })),
-    { href: '/fortellinger', label: 'Fortellinger' },
-  ];
 
   return (
     <header
@@ -46,7 +38,7 @@ export function Header({ categories }: { categories: Category[] }) {
         >
           <nav aria-label="Hovedmeny">
             <ul className="flex flex-col lg:flex-row lg:gap-1">
-              {links.map((link) => {
+              {menu.map((link) => {
                 const isCurrent = pathname === link.href || pathname.startsWith(`${link.href}/`);
                 return (
                   <li key={link.href}>

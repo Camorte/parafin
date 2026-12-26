@@ -1,5 +1,5 @@
 export const site = {
-  name: 'Kultur-magasin',
+  name: 'Parafin',
   description: 'Et digitalt kulturmagasin om kunst, scene, musikk, film og litteratur.',
   url: process.env.SITE_URL ?? 'http://localhost:3000',
   /** Stays off while the site only has sample content. */

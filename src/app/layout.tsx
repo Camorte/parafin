@@ -5,7 +5,7 @@ import { Literata, Schibsted_Grotesk } from 'next/font/google';
 
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
-import { getCategories } from '@/lib/content';
+import { getMenu } from '@/lib/content';
 import { sharedOpenGraph, site } from '@/lib/site';
 
 const schibsted = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-schibsted' });
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const categories = await getCategories();
+  const menu = await getMenu();
 
   return (
     <html lang="nb" className={`${schibsted.variable} ${literata.variable}`}>
@@ -36,11 +36,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         >
           Hopp til innholdet
         </a>
-        <Header categories={categories} />
+        <Header menu={menu} />
         <main id="innhold" tabIndex={-1} className="flex-1 outline-none">
           {children}
         </main>
-        <Footer categories={categories} />
+        <Footer menu={menu} />
       </body>
     </html>
   );
