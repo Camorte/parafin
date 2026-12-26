@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev -p 3333",
+    "prebuild": "rm -rf .next/cache/fetch-cache",
     "build": "next build",
     "start": "next start -p 3333",
     "typecheck": "next typegen && tsc --noEmit",
