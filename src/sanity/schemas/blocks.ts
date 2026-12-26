@@ -1,5 +1,7 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 
+import { parseVideoUrl } from '../../lib/video';
+
 export const picture = defineType({
   name: 'picture',
   title: 'Bilde',
@@ -23,6 +25,20 @@ export const picture = defineType({
   ],
 });
 
+const sizeField = defineField({
+  name: 'size',
+  title: 'Bredde',
+  type: 'string',
+  options: {
+    list: [
+      { title: 'Som teksten', value: 'column' },
+      { title: 'Bredere enn teksten', value: 'wide' },
+    ],
+    layout: 'radio',
+  },
+  initialValue: 'column',
+});
+
 export const pictureBlock = defineType({
   name: 'pictureBlock',
   title: 'Bilde',
@@ -34,21 +50,47 @@ export const pictureBlock = defineType({
       type: 'picture',
       validation: (rule) => rule.required().assetRequired(),
     }),
-    defineField({
-      name: 'size',
-      title: 'Bredde',
-      type: 'string',
-      options: {
-        list: [
-          { title: 'Som teksten', value: 'column' },
-          { title: 'Bredere enn teksten', value: 'wide' },
-        ],
-        layout: 'radio',
-      },
-      initialValue: 'column',
-    }),
+    sizeField,
   ],
   preview: { select: { title: 'image.caption', subtitle: 'image.alt', media: 'image' } },
+});
+
+export const videoBlock = defineType({
+  name: 'videoBlock',
+  title: 'Video',
+  type: 'object',
+  fields: [
+    defineField({
+      name: 'url',
+      title: 'Lenke til videoen',
+      description: 'Lim inn adressen fra YouTube eller Vimeo.',
+      type: 'url',
+      validation: (rule) =>
+        rule
+          .required()
+          .custom((url) =>
+            !url || parseVideoUrl(url)
+              ? true
+              : 'Må være en lenke til en video på YouTube eller Vimeo.',
+          ),
+    }),
+    defineField({
+      name: 'title',
+      title: 'Hva viser videoen?',
+      description: 'Vises ikke på siden, men leses opp for dem som bruker skjermleser.',
+      type: 'string',
+      validation: (rule) => rule.required(),
+    }),
+    defineField({ name: 'caption', title: 'Videotekst', type: 'string' }),
+    sizeField,
+  ],
+  preview: {
+    select: { title: 'title', url: 'url' },
+    prepare: ({ title, url }) => ({
+      title: title ?? 'Video',
+      subtitle: parseVideoUrl(url ?? '')?.provider ?? 'Mangler lenke',
+    }),
+  },
 });
 
 export const quoteBlock = defineType({

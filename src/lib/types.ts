@@ -53,11 +53,20 @@ export type PictureBlock = {
   size?: 'column' | 'wide';
 };
 
+export type VideoBlock = {
+  _type: 'videoBlock';
+  _key: string;
+  url?: string;
+  title?: string;
+  caption?: string;
+  size?: 'column' | 'wide';
+};
+
 export type Article = ArticleSummary & {
   language: string;
   layout?: 'standard' | 'feature';
   credits: Credit[];
-  body: (PortableTextBlock | QuoteBlock | PictureBlock)[];
+  body: (PortableTextBlock | QuoteBlock | PictureBlock | VideoBlock)[];
   recommended: ArticleSummary[];
 };
 

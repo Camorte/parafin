@@ -1,6 +1,6 @@
 import { aboutPage } from './aboutPage';
 import { article } from './article';
-import { picture, pictureBlock, quoteBlock } from './blocks';
+import { picture, pictureBlock, quoteBlock, videoBlock } from './blocks';
 import { category } from './category';
 import { contributor } from './contributor';
 import { frontPage } from './frontPage';
@@ -18,4 +18,5 @@ export const schemas = [
   picture,
   pictureBlock,
   quoteBlock,
+  videoBlock,
 ];

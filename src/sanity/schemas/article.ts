@@ -36,6 +36,7 @@ export const article = defineType({
       of: [
         richText,
         defineArrayMember({ type: 'pictureBlock' }),
+        defineArrayMember({ type: 'videoBlock' }),
         defineArrayMember({ type: 'quoteBlock' }),
       ],
       validation: (rule) => rule.required(),

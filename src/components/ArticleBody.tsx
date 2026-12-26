@@ -1,7 +1,8 @@
 import { PortableText, type PortableTextComponents } from 'next-sanity';
 
 import { pictureCaption } from '@/lib/picture-caption';
-import type { Article, PictureBlock, QuoteBlock } from '@/lib/types';
+import type { Article, PictureBlock, QuoteBlock, VideoBlock } from '@/lib/types';
+import { parseVideoUrl } from '@/lib/video';
 
 import { Picture } from './Picture';
 
@@ -46,6 +47,25 @@ function PictureFigure({ value: { image, size } }: { value: PictureBlock }) {
   );
 }
 
+function VideoFigure({ value: { url, title, caption, size } }: { value: VideoBlock }) {
+  const video = parseVideoUrl(url ?? '');
+  if (!video) return null;
+
+  return (
+    <figure className={`my-12 font-sans sm:my-14 ${size === 'wide' ? 'lg:-mr-64' : ''}`}>
+      <iframe
+        src={video.embedUrl}
+        title={title ?? `Video fra ${video.provider}`}
+        loading="lazy"
+        allow="encrypted-media; fullscreen; picture-in-picture"
+        referrerPolicy="strict-origin-when-cross-origin"
+        className="aspect-video w-full bg-ink"
+      />
+      {caption && <figcaption className="mt-2 text-sm text-mute">{caption}</figcaption>}
+    </figure>
+  );
+}
+
 export const textMarks: PortableTextComponents['marks'] = {
   link: ({ value, children }) => (
     <a
@@ -58,7 +78,7 @@ export const textMarks: PortableTextComponents['marks'] = {
 };
 
 const components: PortableTextComponents = {
-  types: { quoteBlock: Quote, pictureBlock: PictureFigure },
+  types: { quoteBlock: Quote, pictureBlock: PictureFigure, videoBlock: VideoFigure },
   marks: textMarks,
   block: {
     h2: ({ children }) => (
