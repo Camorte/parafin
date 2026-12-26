@@ -1,11 +1,29 @@
+# Dependencies
 node_modules
+
+# Next.js and builds
 .next
 out
 build
-coverage
-*.log
+next-env.d.ts
 *.tsbuildinfo
+
+# Tests
+coverage
+
+# Secrets and local settings
 .env*
+!.env.example
+*.pem
+
+# Logs
+*.log
+
+# Editors and operating system
 .DS_Store
 .idea
 .vscode/*
+!.vscode/extensions.json
+
+# Internal notes, kept locally
+docs/foundation.md

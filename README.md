@@ -1,7 +1,6 @@
 # Parafin
 
-Prototype of Parafin, a digital cultural magazine. Decisions and open questions are in
-[docs/foundation.md](docs/foundation.md).
+Prototype of Parafin, a digital cultural magazine.
 
 ```bash
 npm install
