@@ -1,5 +1,6 @@
 import { toSocialImage } from '@/sanity/picture';
 
+import { laterUpdate } from './format';
 import { absoluteUrl, site } from './site';
 import type { Article, Story, StoryForm } from './types';
 
@@ -22,7 +23,7 @@ export const articleJsonLd = (article: Article) => ({
   description: article.summary,
   image: [toSocialImage(article.image).url],
   datePublished: article.publishedAt,
-  dateModified: article.updatedAt ?? article.publishedAt,
+  dateModified: laterUpdate(article) ?? article.publishedAt,
   inLanguage: article.language,
   articleSection: article.category.title,
   mainEntityOfPage: absoluteUrl(`/artikler/${article.slug}`),

@@ -91,15 +91,6 @@ export const article = defineType({
     }),
     { ...publishedAtField, group: 'details' },
     defineField({
-      name: 'updatedAt',
-      title: 'Sist oppdatert',
-      description: 'Fyll ut når innholdet endres. Ikke nødvendig når du bare retter skrivefeil.',
-      type: 'datetime',
-      group: 'details',
-      validation: (rule) =>
-        rule.min(rule.valueOfField('publishedAt')).error('Må være etter publiseringsdatoen.'),
-    }),
-    defineField({
       name: 'layout',
       title: 'Oppsett',
       type: 'string',

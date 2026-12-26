@@ -23,7 +23,6 @@ export const articles: Article[] = [
       { contributor: contributors.jonas, role: 'redaktør' },
     ],
     publishedAt: '2026-12-22T08:00:00+01:00',
-    updatedAt: '2026-12-25T14:30:00+01:00',
     image: images.vagtparade,
     body: [
       p(
@@ -98,7 +97,6 @@ export const articles: Article[] = [
     category: categories.scene,
     credits: [{ contributor: contributors.amina, role: 'tekst' }],
     publishedAt: '2026-12-18T10:00:00+01:00',
-    updatedAt: '2026-12-19T12:15:00+01:00',
     image: images.teater,
     body: [
       p(
@@ -203,7 +201,6 @@ export const articles: Article[] = [
     category: categories.kunst,
     credits: [{ contributor: contributors.solveig, role: 'tekst' }],
     publishedAt: '2026-12-08T09:00:00+01:00',
-    updatedAt: '2026-12-10T16:40:00+01:00',
     image: images.strand,
     body: [
       p(

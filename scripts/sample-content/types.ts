@@ -42,8 +42,6 @@ export type Article = {
   category: Category;
   credits: Credit[];
   publishedAt: string;
-  /** Set by an editor when the content changes, not on every save. */
-  updatedAt?: string;
   image: ContentImage;
   body: Block[];
 };

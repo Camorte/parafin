@@ -21,7 +21,7 @@ const readyStory = /* groq */ `_type == "story" && defined(slug.current) && defi
   && defined(author->name)`;
 
 const articleSummary = /* groq */ `
-  "slug": slug.current, kind, title, summary, publishedAt, updatedAt,
+  "slug": slug.current, kind, title, summary, publishedAt, "updatedAt": _updatedAt,
   category->{${category}},
   image{${picture}}`;
 

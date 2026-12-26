@@ -6,6 +6,7 @@ import { ArticleGrid } from '@/components/ArticleGrid';
 import { ArticleHeader } from '@/components/ArticleHeader';
 import { JsonLd } from '@/components/JsonLd';
 import { getArticle, getSlugs } from '@/lib/content';
+import { laterUpdate } from '@/lib/format';
 import { sharedOpenGraph } from '@/lib/site';
 import { articleJsonLd, breadcrumbJsonLd } from '@/lib/structured-data';
 import { toSocialImage } from '@/sanity/picture';
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: article.title,
       description: article.summary,
       publishedTime: article.publishedAt,
-      modifiedTime: article.updatedAt ?? undefined,
+      modifiedTime: laterUpdate(article),
       section: article.category.title,
       images: [toSocialImage(article.image)],
     },

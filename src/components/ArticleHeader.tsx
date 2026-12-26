@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { formatDate } from '@/lib/format';
+import { formatDate, laterUpdate } from '@/lib/format';
 import { pictureCaption } from '@/lib/picture-caption';
 import type { Article } from '@/lib/types';
 
@@ -47,7 +47,10 @@ function Category({ article }: { article: Article }) {
 
 type MetaProps = { article: Article; isSidebar?: boolean };
 
-function Meta({ article: { credits, publishedAt, updatedAt }, isSidebar }: MetaProps) {
+function Meta({ article, isSidebar }: MetaProps) {
+  const { credits, publishedAt } = article;
+  const updatedAt = laterUpdate(article);
+
   return (
     <dl className={`flex flex-wrap gap-x-8 gap-y-4 ${isSidebar ? 'lg:flex-col' : ''}`}>
       {credits.map((credit) => (

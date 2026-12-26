@@ -21,7 +21,8 @@ export type ArticleSummary = {
   summary: string;
   category: Category;
   publishedAt: string;
-  updatedAt?: string;
+  /** Sanity sets this each time the article is published. */
+  updatedAt: string;
   image: SanityPicture;
 };
 
