@@ -6,7 +6,9 @@
   --color-ink: #14161a;
   --color-mute: #565b66;
   --color-line: #d9dbe0;
-  --color-brass: #ffc42e;
+  --color-accent: #33892a;
+  /* 4.42:1 on the accent: enough for large text, just under the 4.5:1 for small text. */
+  --color-on-accent: #ffffff;
   --color-night: #182050;
   --color-dusk: #b9c4f5;
 

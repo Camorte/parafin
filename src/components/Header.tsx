@@ -45,7 +45,7 @@ export function Header({ menu }: { menu: MenuItem[] }) {
                     <Link
                       href={link.href}
                       aria-current={isCurrent ? 'page' : undefined}
-                      className="-mx-3 flex min-h-11 items-center px-3 text-lg font-medium hover:bg-brass aria-[current]:bg-brass lg:mx-0 lg:text-base"
+                      className="-mx-3 flex min-h-11 items-center px-3 text-lg font-medium hover:bg-accent hover:text-on-accent aria-[current]:bg-accent aria-[current]:text-on-accent lg:mx-0 lg:text-base"
                     >
                       {link.label}
                     </Link>

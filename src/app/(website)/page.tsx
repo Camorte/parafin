@@ -25,7 +25,7 @@ export default async function FrontPage() {
         <article className="group relative">
           <BannerImage image={featured.image} />
           <div className="shell grid">
-            <div className="z-10 -mx-4 -mt-24 max-w-3xl bg-brass p-6 sm:mx-0 sm:-mt-40 sm:w-full sm:p-10">
+            <div className="z-10 -mx-4 -mt-24 max-w-3xl bg-accent p-6 text-on-accent sm:mx-0 sm:-mt-40 sm:w-full sm:p-10">
               <p className="font-medium">Eksklusivt · {featured.category.title}</p>
               <h2 className="mt-2 text-[clamp(2.5rem,6vw,4.5rem)] headline">
                 <Link
@@ -67,7 +67,7 @@ export default async function FrontPage() {
               </p>
               <Link
                 href="/fortellinger"
-                className="mt-4 inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-brass"
+                className="mt-4 inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:no-underline"
               >
                 Se hele samlingen
               </Link>

@@ -72,7 +72,7 @@ export const quoteBlock = defineType({
       options: {
         list: [
           { title: 'Rolig', value: 'plain' },
-          { title: 'Uthevet på gult', value: 'highlighted' },
+          { title: 'Uthevet på grønt', value: 'highlighted' },
         ],
         layout: 'radio',
       },

@@ -58,7 +58,7 @@ export default async function About() {
         </div>
       </div>
 
-      <section aria-labelledby="redaksjonen" className="bg-brass">
+      <section aria-labelledby="redaksjonen" className="bg-accent text-on-accent">
         <div className="shell py-14 sm:py-20">
           <h2 id="redaksjonen" className="mb-8 text-4xl headline sm:text-5xl">
             Redaksjonen
@@ -67,7 +67,7 @@ export default async function About() {
             {(editorialGroup ?? []).map(({ contributor, title: role, bio }) => (
               <li
                 key={contributor.id}
-                className="grid items-center gap-x-10 gap-y-4 border-t-2 border-ink py-6 md:grid-cols-[1fr_1.4fr]"
+                className="grid items-center gap-x-10 gap-y-4 border-t-2 border-current py-6 md:grid-cols-[1fr_1.4fr]"
               >
                 <div className="flex items-center gap-5">
                   <Portrait image={contributor.image} />

@@ -27,7 +27,7 @@ export default async function CategoryPage({ params }: Props) {
 
   return (
     <>
-      <div className="bg-brass">
+      <div className="bg-accent text-on-accent">
         <div className="shell py-12 sm:py-16">
           <h1 className="text-[clamp(3rem,9vw,6.5rem)] headline">{category.title}</h1>
           <p className="mt-4 max-w-xl text-xl leading-snug">{category.description}</p>

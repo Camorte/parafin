@@ -19,7 +19,7 @@ export function SearchForm({ id, label, query }: Props) {
       />
       <button
         type="submit"
-        className="min-h-11 cursor-pointer border-2 border-ink bg-ink px-4 font-semibold text-white hover:bg-brass hover:text-ink"
+        className="min-h-11 cursor-pointer border-2 border-ink bg-ink px-4 font-semibold text-white hover:bg-accent hover:text-on-accent"
       >
         Søk
       </button>

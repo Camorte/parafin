@@ -20,7 +20,7 @@ export function Footer({ menu }: { menu: MenuItem[] }) {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-brass"
+                  className="inline-flex min-h-11 items-center underline underline-offset-4 hover:no-underline"
                 >
                   {item.label}
                 </Link>

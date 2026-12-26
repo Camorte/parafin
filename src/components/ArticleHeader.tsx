@@ -36,7 +36,7 @@ function Category({ article }: { article: Article }) {
     <p className="font-medium">
       <Link
         href={`/kategori/${article.category.slug}`}
-        className="inline-flex min-h-8 items-center bg-brass px-3 hover:bg-ink hover:text-white"
+        className="inline-flex min-h-8 items-center bg-accent px-3 text-on-accent hover:bg-ink hover:text-white"
       >
         {article.category.title}
       </Link>

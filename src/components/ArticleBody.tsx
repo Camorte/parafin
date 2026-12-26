@@ -12,7 +12,7 @@ function Quote({ value: { text, source, style } }: { value: QuoteBlock }) {
     <figure
       className={
         isHighlighted
-          ? '-mx-4 my-12 bg-brass px-4 py-8 font-sans sm:mx-0 sm:px-10 sm:py-10'
+          ? '-mx-4 my-12 bg-accent px-4 py-8 font-sans text-on-accent sm:mx-0 sm:px-10 sm:py-10'
           : 'my-12 sm:my-14'
       }
     >
@@ -48,7 +48,10 @@ function PictureFigure({ value: { image, size } }: { value: PictureBlock }) {
 
 export const textMarks: PortableTextComponents['marks'] = {
   link: ({ value, children }) => (
-    <a href={value?.href} className="underline underline-offset-4 hover:bg-brass">
+    <a
+      href={value?.href}
+      className="underline underline-offset-4 hover:bg-accent hover:text-on-accent"
+    >
       {children}
     </a>
   ),

@@ -63,7 +63,7 @@ export default async function StoryPage({ params }: Props) {
         <div className="mx-auto max-w-[46rem] px-5 py-16 sm:py-24">
           <Link
             href="/fortellinger"
-            className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-brass"
+            className="inline-flex min-h-11 items-center underline underline-offset-4 hover:no-underline"
           >
             Alle fortellinger
           </Link>
@@ -87,7 +87,7 @@ export default async function StoryPage({ params }: Props) {
                 <li key={id} className="border-b border-line">
                   <a
                     href={`#${id}`}
-                    className="flex min-h-11 items-center px-1 font-medium hover:bg-brass"
+                    className="flex min-h-11 items-center px-1 font-medium hover:bg-accent hover:text-on-accent"
                   >
                     {title}
                   </a>

@@ -30,7 +30,7 @@ export function ArticleCard({ article, size = 'small', headingLevel: Heading = '
       <Heading className={`mt-1 headline ${isLarge ? 'text-3xl lg:text-4xl' : 'text-2xl'}`}>
         <Link
           href={`/artikler/${article.slug}`}
-          className="decoration-brass decoration-4 underline-offset-4 group-hover:underline after:absolute after:inset-0"
+          className="decoration-accent decoration-4 underline-offset-4 group-hover:underline after:absolute after:inset-0"
         >
           {article.title}
         </Link>
