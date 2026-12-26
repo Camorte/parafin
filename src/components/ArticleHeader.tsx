@@ -1,8 +1,10 @@
-import Image from 'next/image';
 import Link from 'next/link';
 
-import type { Article } from '@/content/types';
 import { formatDate } from '@/lib/format';
+import { pictureCaption } from '@/lib/picture-caption';
+import type { Article } from '@/lib/types';
+
+import { Picture } from './Picture';
 
 const roleLabels = {
   tekst: 'Tekst',
@@ -11,24 +13,20 @@ const roleLabels = {
   redaktør: 'Redaktør',
 };
 
-function Picture({ image }: Pick<Article, 'image'>) {
+function TopPicture({ image }: Pick<Article, 'image'>) {
   return (
     <figure>
       <div className="relative aspect-[4/3] bg-line sm:aspect-[21/9]">
-        <Image
-          src={image.src}
-          alt={image.alt}
+        <Picture
+          picture={image}
           fill
           loading="eager"
           fetchPriority="high"
           sizes="(min-width: 82rem) 76rem, 100vw"
           className="object-cover"
-          style={{ objectPosition: image.focus }}
         />
       </div>
-      <figcaption className="mt-2 text-sm text-mute">
-        {image.caption} {image.credit}.
-      </figcaption>
+      <figcaption className="mt-2 text-sm text-mute">{pictureCaption(image)}</figcaption>
     </figure>
   );
 }
@@ -111,7 +109,7 @@ export function ArticleHeader({ article }: { article: Article }) {
 
   return (
     <header className="shell pt-4 pb-10 sm:pt-8 sm:pb-12">
-      <Picture image={article.image} />
+      <TopPicture image={article.image} />
       <Intro article={article} />
     </header>
   );

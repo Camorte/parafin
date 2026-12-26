@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 
 import { getArticles, getCategories, getStories } from '@/lib/content';
 import { absoluteUrl } from '@/lib/site';
+import { toImage } from '@/sanity/picture';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [articles, categories, stories] = await Promise.all([
@@ -18,7 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...articles.map((article) => ({
       url: absoluteUrl(`/artikler/${article.slug}`),
       lastModified: article.updatedAt ?? article.publishedAt,
-      images: [absoluteUrl(article.image.src)],
+      images: [toImage(article.image).src.replaceAll('&', '&amp;')],
     })),
     ...stories.map((story) => ({
       url: absoluteUrl(`/fortellinger/${story.slug}`),

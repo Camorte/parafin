@@ -1,8 +1,8 @@
-import type { Article } from '@/content/types';
+import type { ArticleSummary } from '@/lib/types';
 
 import { ArticleCard } from './ArticleCard';
 
-type Props = { articles: Article[]; headingLevel?: 'h2' | 'h3' };
+type Props = { articles: ArticleSummary[]; headingLevel?: 'h2' | 'h3' };
 
 export function ArticleGrid({ articles, headingLevel }: Props) {
   return (

@@ -1,6 +1,7 @@
-import type { Article, Story, StoryForm } from '@/content/types';
+import { toSocialImage } from '@/sanity/picture';
 
 import { absoluteUrl, site } from './site';
+import type { Article, Story, StoryForm } from './types';
 
 const publisher = { '@type': 'Organization', name: site.name, url: site.url };
 
@@ -19,7 +20,7 @@ export const articleJsonLd = (article: Article) => ({
   '@type': 'Article',
   headline: article.title,
   description: article.summary,
-  image: [absoluteUrl(article.image.src)],
+  image: [toSocialImage(article.image).url],
   datePublished: article.publishedAt,
   dateModified: article.updatedAt ?? article.publishedAt,
   inLanguage: article.language,

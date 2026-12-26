@@ -1,31 +1,40 @@
-import type { Article, Block, Story } from '../content/types.ts';
+import type { ArticleSummary, StorySummary } from './types.ts';
 
-export type SearchResults = { articles: Article[]; stories: Story[] };
+export type SearchableArticle = ArticleSummary & {
+  names: string[] | null;
+  text: string | null;
+  quotes: string[] | null;
+};
+
+export type SearchableStory = StorySummary & {
+  texts: { title: string | null; text: string | null }[] | null;
+};
+
+export type SearchResults = { articles: ArticleSummary[]; stories: StorySummary[] };
 
 type Field = { text: string; weight: number };
 
 const normalize = (text: string) => text.toLocaleLowerCase('nb');
 
-function blockText(block: Block): string {
-  return block.type === 'image' ? block.image.caption : block.text;
-}
-
-function articleFields(article: Article): Field[] {
+function articleFields(article: SearchableArticle): Field[] {
   return [
     { text: article.title, weight: 10 },
     { text: `${article.category.title} ${article.kind}`, weight: 5 },
-    { text: article.credits.map((credit) => credit.contributor.name).join(' '), weight: 5 },
+    { text: (article.names ?? []).join(' '), weight: 5 },
     { text: article.summary, weight: 3 },
-    { text: article.body.map(blockText).join(' '), weight: 1 },
+    { text: [article.text ?? '', ...(article.quotes ?? [])].join(' '), weight: 1 },
   ];
 }
 
-function storyFields(story: Story): Field[] {
+function storyFields(story: SearchableStory): Field[] {
   return [
     { text: story.title, weight: 10 },
     { text: `${story.form} ${story.author.name}`, weight: 5 },
     { text: story.summary, weight: 3 },
-    { text: story.chapters.flatMap((c) => [c.title ?? '', ...c.paragraphs]).join(' '), weight: 1 },
+    {
+      text: (story.texts ?? []).map(({ title, text }) => `${title ?? ''} ${text ?? ''}`).join(' '),
+      weight: 1,
+    },
   ];
 }
 
@@ -46,7 +55,11 @@ function rank<T>(items: T[], words: string[], fields: (item: T) => Field[]): T[]
     .map((result) => result.item);
 }
 
-export function searchContent(query: string, articles: Article[], stories: Story[]): SearchResults {
+export function searchContent(
+  query: string,
+  articles: SearchableArticle[],
+  stories: SearchableStory[],
+): SearchResults {
   const words = normalize(query).split(/\s+/).filter(Boolean);
   if (words.length === 0) return { articles: [], stories: [] };
   return {

@@ -1,63 +1,88 @@
-/**
- * The only module pages read content from. Replace the function bodies with
- * Sanity queries later. The return types are the contract.
- */
-import { aboutPage } from '@/content/about';
-import { articles, featuredArticleSlug } from '@/content/articles';
-import { categories } from '@/content/categories';
-import { menu } from '@/content/menu';
-import { stories } from '@/content/stories';
-import type { AboutPage, Article, Category, MenuItem, Story } from '@/content/types';
+/** The only module pages read content from. */
+import { cache } from 'react';
 
-import { newestFirst, recommendArticles } from './recommend';
-import { searchContent, type SearchResults } from './search';
+import { fetchContent, fetchPublished } from '@/sanity/client';
+import * as queries from '@/sanity/queries';
+
+import { type SearchableArticle, type SearchableStory, searchContent } from './search';
+import type {
+  AboutPage,
+  Article,
+  ArticleSummary,
+  Category,
+  MenuItem,
+  Story,
+  StorySummary,
+} from './types';
+
+const everything = 10_000;
+
+type MenuEntry = {
+  _type: 'categoryLink' | 'pageLink';
+  label?: string;
+  page?: string;
+  category?: Category;
+};
+
+const pages: Record<string, MenuItem> = {
+  stories: { label: 'Fortellinger', href: '/fortellinger' },
+  about: { label: 'Om oss', href: '/om-oss' },
+};
 
 export async function getMenu(): Promise<MenuItem[]> {
-  return menu;
+  const entries = await fetchContent<MenuEntry[] | null>(queries.menuQuery);
+  return (entries ?? []).flatMap(({ label, page, category }) => {
+    const target = category
+      ? { label: category.title, href: `/kategori/${category.slug}` }
+      : pages[page ?? ''];
+    return target ? [{ ...target, label: label || target.label }] : [];
+  });
 }
 
-export async function getAboutPage(): Promise<AboutPage> {
-  return aboutPage;
+export const getSlugs = (type: 'article' | 'story' | 'category') =>
+  fetchPublished<string[]>(queries.slugsQuery, { type });
+
+export const getArticles = (limit = everything) =>
+  fetchContent<ArticleSummary[]>(queries.articlesQuery, { limit });
+
+export const getArticle = cache((slug: string) =>
+  fetchContent<Article | null>(queries.articleQuery, { slug }),
+);
+
+export const getCategories = () => fetchContent<Category[]>(queries.categoriesQuery);
+
+export const getCategory = cache((slug: string) =>
+  fetchContent<Category | null>(queries.categoryQuery, { slug }),
+);
+
+export const getArticlesInCategory = (slug: string) =>
+  fetchContent<ArticleSummary[]>(queries.categoryArticlesQuery, { slug });
+
+/** The newest article takes the banner until an editor has chosen one. */
+export async function getFrontPage(count = 8) {
+  const [chosen, newest] = await Promise.all([
+    fetchContent<ArticleSummary | null>(queries.featuredArticleQuery),
+    getArticles(count + 1),
+  ]);
+  const featured = chosen ?? newest.at(0);
+  const rest = newest.filter(({ slug }) => slug !== featured?.slug).slice(0, count);
+  return { featured, rest };
 }
 
-export async function getCategories(): Promise<Category[]> {
-  return Object.values(categories);
-}
+export const getStories = (limit = everything) =>
+  fetchContent<StorySummary[]>(queries.storiesQuery, { limit });
 
-export async function getCategory(slug: string): Promise<Category | undefined> {
-  return (await getCategories()).find((category) => category.slug === slug);
-}
+export const getStory = cache((slug: string) =>
+  fetchContent<Story | null>(queries.storyQuery, { slug }),
+);
 
-export async function getArticles(): Promise<Article[]> {
-  return articles.toSorted(newestFirst);
-}
+export const getAboutPage = cache(() => fetchContent<AboutPage | null>(queries.aboutPageQuery));
 
-export async function getArticle(slug: string): Promise<Article | undefined> {
-  return articles.find((article) => article.slug === slug);
-}
-
-export async function getArticlesInCategory(categorySlug: string): Promise<Article[]> {
-  return (await getArticles()).filter((article) => article.category.slug === categorySlug);
-}
-
-export async function getFrontPage(): Promise<{ featured: Article; rest: Article[] }> {
-  const all = await getArticles();
-  const featured = all.find((article) => article.slug === featuredArticleSlug) ?? all[0];
-  return { featured, rest: all.filter((article) => article !== featured) };
-}
-
-export async function getRecommendedArticles(article: Article): Promise<Article[]> {
-  return recommendArticles(article, articles);
-}
-
-export async function getStories(): Promise<Story[]> {
-  return stories.toSorted(newestFirst);
-}
-
-export async function getStory(slug: string): Promise<Story | undefined> {
-  return stories.find((story) => story.slug === slug);
-}
-
-export async function search(query: string): Promise<SearchResults> {
-  return searchContent(query, await getArticles(), await getStories());
+export async function search(query: string) {
+  if (!query) return { articles: [], stories: [] };
+  const [articles, stories] = await Promise.all([
+    fetchContent<SearchableArticle[]>(queries.searchArticlesQuery),
+    fetchContent<SearchableStory[]>(queries.searchStoriesQuery),
+  ]);
+  return searchContent(query, articles, stories);
 }

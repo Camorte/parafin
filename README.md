@@ -12,11 +12,14 @@ allows port 3333 by default, so keep it.
 
 Checks: `npm test`, `npm run typecheck`, `npm run lint`, `npm run format`.
 
-- Articles, stories, names and quotes in `src/content/` are made-up sample content.
-- Pages only read content through `src/lib/content.ts`. It still returns the sample content, and is
-  where the Sanity queries go.
-- The content types for Sanity are in `src/sanity/schemas/`. `npm run sample-content` writes the
-  sample content to a folder that `npx sanity datasets import sample-content production` can load.
+- Content comes from Sanity. Pages only read it through `src/lib/content.ts`. The queries are in
+  `src/sanity/queries.ts` and the content types in `src/sanity/schemas/`.
+- Content is cached. A signed Sanity webhook to `/api/revalidate` refreshes it when something is
+  published. Without the webhook, changes show within about five minutes.
+- Previewing drafts needs `SANITY_VIEWER_TOKEN`, and the webhook needs `SANITY_REVALIDATE_SECRET`.
+  See `.env.example`. The site works without them.
+- `npm run sample-content` writes made-up sample content to a folder that
+  `npx sanity datasets import sample-content production` can load into an empty dataset.
 - The site is hosted on Netlify, which builds from `main` using `netlify.toml` and `.nvmrc`.
 - The public address in the sitemap, canonical links and share images comes from Netlify. Set
   `SITE_URL` to override it.

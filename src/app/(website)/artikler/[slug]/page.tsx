@@ -5,14 +5,15 @@ import { ArticleBody } from '@/components/ArticleBody';
 import { ArticleGrid } from '@/components/ArticleGrid';
 import { ArticleHeader } from '@/components/ArticleHeader';
 import { JsonLd } from '@/components/JsonLd';
-import { getArticle, getArticles, getRecommendedArticles } from '@/lib/content';
+import { getArticle, getSlugs } from '@/lib/content';
 import { sharedOpenGraph } from '@/lib/site';
 import { articleJsonLd, breadcrumbJsonLd } from '@/lib/structured-data';
+import { toSocialImage } from '@/sanity/picture';
 
 type Props = PageProps<'/artikler/[slug]'>;
 
 export async function generateStaticParams() {
-  return (await getArticles()).map(({ slug }) => ({ slug }));
+  return (await getSlugs('article')).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -30,16 +31,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: article.title,
       description: article.summary,
       publishedTime: article.publishedAt,
-      modifiedTime: article.updatedAt,
+      modifiedTime: article.updatedAt ?? undefined,
       section: article.category.title,
-      images: [
-        {
-          url: article.image.src,
-          width: article.image.width,
-          height: article.image.height,
-          alt: article.image.alt,
-        },
-      ],
+      images: [toSocialImage(article.image)],
     },
   };
 }
@@ -47,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ArticlePage({ params }: Props) {
   const article = await getArticle((await params).slug);
   if (!article) notFound();
-  const recommended = await getRecommendedArticles(article);
+  const { recommended } = article;
   const categoryPath = `/kategori/${article.category.slug}`;
 
   return (
@@ -63,7 +57,7 @@ export default async function ArticlePage({ params }: Props) {
 
       <article>
         <ArticleHeader article={article} />
-        <ArticleBody blocks={article.body} />
+        <ArticleBody body={article.body} />
       </article>
 
       {recommended.length > 0 && (

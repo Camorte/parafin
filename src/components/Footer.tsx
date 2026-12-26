@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
-import type { MenuItem } from '@/content/types';
 import { site } from '@/lib/site';
+import type { MenuItem } from '@/lib/types';
 
 export function Footer({ menu }: { menu: MenuItem[] }) {
   return (

@@ -1,10 +1,11 @@
-import Image from 'next/image';
 import Link from 'next/link';
 
-import type { Article } from '@/content/types';
 import { formatDate } from '@/lib/format';
+import type { ArticleSummary } from '@/lib/types';
 
-type Props = { article: Article; size?: 'large' | 'small'; headingLevel?: 'h2' | 'h3' };
+import { Picture } from './Picture';
+
+type Props = { article: ArticleSummary; size?: 'large' | 'small'; headingLevel?: 'h2' | 'h3' };
 
 export function ArticleCard({ article, size = 'small', headingLevel: Heading = 'h2' }: Props) {
   const isLarge = size === 'large';
@@ -14,13 +15,12 @@ export function ArticleCard({ article, size = 'small', headingLevel: Heading = '
       <div
         className={`relative overflow-hidden bg-line ${isLarge ? 'aspect-[16/10]' : 'aspect-[4/3]'}`}
       >
-        <Image
-          src={article.image.src}
+        <Picture
+          picture={article.image}
           alt=""
           fill
           sizes={isLarge ? '(min-width: 48rem) 50vw, 100vw' : '(min-width: 64rem) 33vw, 100vw'}
           className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
-          style={{ objectPosition: article.image.focus }}
         />
       </div>
       <p className="mt-4 text-sm font-medium">

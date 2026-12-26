@@ -2,7 +2,10 @@ import '../globals.css';
 
 import type { Metadata } from 'next';
 import { Literata, Schibsted_Grotesk } from 'next/font/google';
+import { draftMode } from 'next/headers';
+import { VisualEditing } from 'next-sanity/visual-editing';
 
+import { DraftBanner } from '@/components/DraftBanner';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { getMenu } from '@/lib/content';
@@ -25,7 +28,7 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const menu = await getMenu();
+  const [menu, { isEnabled: isDraft }] = await Promise.all([getMenu(), draftMode()]);
 
   return (
     <html lang="nb" className={`${schibsted.variable} ${literata.variable}`}>
@@ -36,11 +39,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         >
           Hopp til innholdet
         </a>
+        {isDraft && <DraftBanner />}
         <Header menu={menu} />
         <main id="innhold" tabIndex={-1} className="flex-1 outline-none">
           {children}
         </main>
         <Footer menu={menu} />
+        {isDraft && <VisualEditing />}
       </body>
     </html>
   );

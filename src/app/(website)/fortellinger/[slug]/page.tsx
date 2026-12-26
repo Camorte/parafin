@@ -1,17 +1,26 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { PortableText, type PortableTextComponents } from 'next-sanity';
 
+import { textMarks } from '@/components/ArticleBody';
 import { JsonLd } from '@/components/JsonLd';
-import { getStories, getStory } from '@/lib/content';
+import { getSlugs, getStory } from '@/lib/content';
 import { formatDate } from '@/lib/format';
 import { sharedOpenGraph } from '@/lib/site';
 import { breadcrumbJsonLd, storyJsonLd } from '@/lib/structured-data';
 
+const textComponents: PortableTextComponents = {
+  marks: textMarks,
+  block: {
+    normal: ({ children }) => <p className="mb-5 whitespace-pre-line">{children}</p>,
+  },
+};
+
 type Props = PageProps<'/fortellinger/[slug]'>;
 
 export async function generateStaticParams() {
-  return (await getStories()).map(({ slug }) => ({ slug }));
+  return (await getSlugs('story')).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -92,11 +101,7 @@ export default async function StoryPage({ params }: Props) {
             {chapter.title && (
               <h2 className="mb-6 text-3xl leading-tight font-semibold">{chapter.title}</h2>
             )}
-            {chapter.paragraphs.map((paragraph, i) => (
-              <p key={i} className="mb-5 whitespace-pre-line">
-                {paragraph}
-              </p>
-            ))}
+            <PortableText value={chapter.text ?? []} components={textComponents} />
           </section>
         ))}
         {story.isExcerpt && (

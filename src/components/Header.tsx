@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 
-import type { MenuItem } from '@/content/types';
 import { site } from '@/lib/site';
+import type { MenuItem } from '@/lib/types';
 
 import { SearchForm } from './SearchForm';
 

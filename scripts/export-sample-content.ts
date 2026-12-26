@@ -4,12 +4,12 @@
  */
 import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
 
-import { aboutPage } from '../src/content/about.ts';
-import { articles, featuredArticleSlug } from '../src/content/articles.ts';
-import { categories } from '../src/content/categories.ts';
-import { contributors } from '../src/content/contributors.ts';
-import { stories } from '../src/content/stories.ts';
-import type { Block, ContentImage } from '../src/content/types.ts';
+import { aboutPage } from './sample-content/about.ts';
+import { articles, featuredArticleSlug } from './sample-content/articles.ts';
+import { categories } from './sample-content/categories.ts';
+import { contributors } from './sample-content/contributors.ts';
+import { stories } from './sample-content/stories.ts';
+import type { Block, ContentImage } from './sample-content/types.ts';
 
 const reference = (id: string) => ({ _type: 'reference', _ref: id });
 const slug = (current: string) => ({ _type: 'slug', current });
@@ -128,7 +128,7 @@ const documents = [
 
 const folder = 'sample-content';
 mkdirSync(folder, { recursive: true });
-cpSync('public/images', `${folder}/images`, { recursive: true });
+cpSync('scripts/sample-content/images', `${folder}/images`, { recursive: true });
 writeFileSync(
   `${folder}/data.ndjson`,
   documents.map((document) => JSON.stringify(document)).join('\n') + '\n',

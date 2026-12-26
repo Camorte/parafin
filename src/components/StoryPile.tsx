@@ -1,8 +1,8 @@
 import Link from 'next/link';
 
-import type { Story } from '@/content/types';
+import type { StorySummary } from '@/lib/types';
 
-const spineColors: Record<Story['spine'], string> = {
+const spineColors: Record<StorySummary['spine'], string> = {
   red: 'bg-spine-red text-white',
   green: 'bg-spine-green text-white',
   brass: 'bg-spine-brass text-ink',
@@ -15,7 +15,7 @@ const offsets = ['sm:mr-[7%]', 'sm:ml-[9%] sm:mr-[3%]', 'sm:ml-[3%] sm:mr-[12%]'
 
 const spineHeight = (pages: number) => `${(5.8 + pages * 0.022).toFixed(2)}rem`;
 
-type Props = { stories: Story[]; headingLevel?: 'h2' | 'h3' };
+type Props = { stories: StorySummary[]; headingLevel?: 'h2' | 'h3' };
 
 export function StoryPile({ stories, headingLevel: Heading = 'h2' }: Props) {
   return (

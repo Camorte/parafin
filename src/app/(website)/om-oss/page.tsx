@@ -1,14 +1,28 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { PortableText, type PortableTextComponents } from 'next-sanity';
 
+import { textMarks } from '@/components/ArticleBody';
 import { BannerImage } from '@/components/BannerImage';
 import { getAboutPage } from '@/lib/content';
+import { pictureCaption } from '@/lib/picture-caption';
 import { sharedOpenGraph } from '@/lib/site';
+import { toSocialImage } from '@/sanity/picture';
 
 const title = 'Om oss';
 const path = '/om-oss';
 
+const textComponents: PortableTextComponents = {
+  marks: textMarks,
+  block: {
+    normal: ({ children }) => <p className="mt-5 font-serif text-xl leading-relaxed">{children}</p>,
+  },
+};
+
 export async function generateMetadata(): Promise<Metadata> {
-  const { summary, image } = await getAboutPage();
+  const page = await getAboutPage();
+  if (!page) return { title };
+  const { summary, image } = page;
   return {
     title,
     description: summary,
@@ -19,30 +33,26 @@ export async function generateMetadata(): Promise<Metadata> {
       url: path,
       title,
       description: summary,
-      images: [{ url: image.src, width: image.width, height: image.height, alt: image.alt }],
+      images: [toSocialImage(image)],
     },
   };
 }
 
 export default async function About() {
-  const { summary, image, paragraphs, editorialGroup } = await getAboutPage();
+  const page = await getAboutPage();
+  if (!page) notFound();
+  const { summary, image, text, editorialGroup } = page;
 
   return (
     <>
       <BannerImage image={image} />
       <div className="shell">
-        <p className="mt-2 text-sm text-mute">
-          {image.caption} {image.credit}.
-        </p>
+        <p className="mt-2 text-sm text-mute">{pictureCaption(image)}</p>
         <div className="grid gap-x-16 gap-y-6 py-12 sm:py-16 lg:grid-cols-[1fr_1.4fr]">
           <h1 className="text-[clamp(3rem,8vw,6rem)] headline">{title}</h1>
           <div className="max-w-2xl">
             <p className="text-2xl leading-snug font-medium sm:text-3xl">{summary}</p>
-            {paragraphs.map((paragraph) => (
-              <p key={paragraph} className="mt-5 font-serif text-xl leading-relaxed">
-                {paragraph}
-              </p>
-            ))}
+            <PortableText value={text ?? []} components={textComponents} />
           </div>
         </div>
       </div>
@@ -53,7 +63,7 @@ export default async function About() {
             Redaksjonen
           </h2>
           <ul>
-            {editorialGroup.map(({ contributor, title: role, bio }) => (
+            {(editorialGroup ?? []).map(({ contributor, title: role, bio }) => (
               <li
                 key={contributor.id}
                 className="grid gap-x-10 gap-y-1 border-t-2 border-ink py-6 md:grid-cols-[1fr_1.4fr]"

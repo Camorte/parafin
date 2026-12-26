@@ -1,19 +1,17 @@
-import Image from 'next/image';
+import type { SanityPicture } from '@/lib/types';
 
-import type { ContentImage } from '@/content/types';
+import { Picture } from './Picture';
 
-export function BannerImage({ image }: { image: ContentImage }) {
+export function BannerImage({ image }: { image: SanityPicture }) {
   return (
     <div className="relative h-[clamp(20rem,66svh,46rem)] w-full bg-ink">
-      <Image
-        src={image.src}
-        alt={image.alt}
+      <Picture
+        picture={image}
         fill
         loading="eager"
         fetchPriority="high"
         sizes="100vw"
         className="object-cover"
-        style={{ objectPosition: image.focus }}
       />
     </div>
   );

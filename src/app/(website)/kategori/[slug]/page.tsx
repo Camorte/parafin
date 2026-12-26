@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { ArticleGrid } from '@/components/ArticleGrid';
-import { getArticlesInCategory, getCategories, getCategory } from '@/lib/content';
+import { getArticlesInCategory, getCategory, getSlugs } from '@/lib/content';
 
 type Props = PageProps<'/kategori/[slug]'>;
 
 export async function generateStaticParams() {
-  return (await getCategories()).map(({ slug }) => ({ slug }));
+  return (await getSlugs('category')).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -21,9 +21,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CategoryPage({ params }: Props) {
-  const category = await getCategory((await params).slug);
+  const { slug } = await params;
+  const [category, articles] = await Promise.all([getCategory(slug), getArticlesInCategory(slug)]);
   if (!category) notFound();
-  const articles = await getArticlesInCategory(category.slug);
 
   return (
     <>
